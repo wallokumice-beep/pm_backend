@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Module - Entity Relationship Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 1rem;
+            background: #f5f5f5;
+        }
+        h1 {
+            margin: 0 0 1rem 0;
+            color: #1a1a1a;
+        }
+        .mermaid-container {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: auto;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>PM (Project Management) Module – Entity Relationship Diagram</h1>
+    <p>HR ERP – PM_Backend models and tables.</p>
+    <div class="mermaid-container">
+        <pre class="mermaid">
+erDiagram
+    organization_clients ||--o{ organization_client_contacts : "has contacts"
+    organization_clients ||--o{ organization_project_projects : "has projects"
+
+    organization_project_types ||--o{ organization_project_projects : "type"
+    organization_project_categories ||--o{ organization_project_projects : "category"
+    organization_project_categories ||--o{ organization_project_subcategories : "has subcategories"
+    organization_project_subcategories ||--o{ organization_project_projects : "subcategory"
+
+    organization_project_projects ||--o{ organization_project_teams : "has teams"
+    organization_project_projects ||--o{ organization_project_milestones : "has milestones"
+    organization_project_projects ||--o{ organization_project_tasks : "has tasks"
+
+    organization_project_teams ||--o{ organization_project_team_members : "has members"
+    organization_project_tasks }o--|| organization_project_teams : "optional team"
+    organization_project_tasks }o--o| organization_project_tasks : "parent_task"
+    organization_project_tasks }o--o| organization_project_milestones : "optional milestone"
+    organization_project_tasks }o--o| organization_project_task_templates : "from template"
+    organization_project_tasks }o--o| organization_project_task_categories : "category"
+    organization_project_tasks }o--o| organization_project_task_subcategories : "subcategory"
+    organization_project_tasks }o--o| organization_project_task_types : "task type"
+
+    organization_project_task_categories ||--o{ organization_project_task_subcategories : "has subcategories"
+    organization_project_task_categories ||--o{ organization_project_task_templates : "category"
+    organization_project_task_subcategories ||--o{ organization_project_task_templates : "subcategory"
+
+    organization_project_tasks ||--o{ organization_project_task_schedules : "has schedules"
+    organization_project_tasks ||--o{ organization_project_task_time_logs : "has time logs"
+    organization_project_tasks ||--o{ organization_project_task_recurrences : "recurrence"
+
+    organization_project_task_schedules ||--o{ organization_project_task_schedule_time_logs : "has time logs"
+
+    organization_project_templates ||--o{ organization_project_template_milestones : "has milestone templates"
+    organization_project_templates ||--o{ organization_project_template_tasks : "has template tasks"
+    organization_project_template_milestones ||--o{ organization_project_template_tasks : "milestone"
+    organization_project_task_templates ||--o{ organization_project_template_tasks : "task template"
+
+    organization_clients {
+        int organization_client_id PK
+        int organization_id
+        string client_name
+        string client_code
+        date client_since
+    }
+
+    organization_project_projects {
+        int organization_project_id PK
+        int organization_client_id FK
+        int organization_project_type_id FK
+        int organization_project_category_id FK
+        int organization_project_subcategory_id FK
+        int project_lead_organization_person_id FK
+        string project_name
+        string project_status
+        date start_date
+        date expected_end_date
+        float estimated_hours
+    }
+
+    organization_project_tasks {
+        int organization_project_task_id PK
+        int organization_project_id FK
+        int parent_task_id FK
+        int organization_project_milestone_id FK
+        int assigned_employee_id FK
+        string task_title
+        string status
+        float estimated_minutes
+        int task_order
+    }
+
+    organization_project_task_schedules {
+        int organization_project_task_schedule_id PK
+        int organization_project_task_id FK
+        int organization_person_id FK
+        date scheduled_date
+        int allocated_minutes
+    }
+
+    organization_project_task_time_logs {
+        int organization_project_task_time_log_id PK
+        int organization_project_task_id FK
+        int employee_id FK
+        date log_date
+        int total_minutes
+    }
+
+    organization_project_team_members {
+        int organization_project_team_member_id PK
+        int organization_project_team_id FK
+        int organization_person_id FK
+        int organization_project_id FK
+    }
+        </pre>
+    </div>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            er: {
+                diagramPadding: 20,
+                layoutDirection: 'TB',
+                useMaxWidth: true
+            }
+        });
+    </script>
+</body>
+</html>

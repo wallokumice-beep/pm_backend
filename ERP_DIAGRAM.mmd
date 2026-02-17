@@ -1,0 +1,34 @@
+%% HR ERP - High-level module diagram
+flowchart TB
+    subgraph HR_ERP["HR ERP System"]
+        direction TB
+        API["API Layer\n/api/project-management/*"]
+        AUTH["Auth\napplicationusers"]
+    end
+
+    subgraph CORE["Core / Shared Modules"]
+        ORG["Organization\n• Organization\n• OrganizationEntities\n• OrganizationPerson\n• OrganizationDesignation"]
+        EMP["Employees\n• Employees"]
+        GEN["General / Reference\n• GeneralCountry\n• GeneralState\n• GeneralCities"]
+        SYS["System Metadata\n• SystemModule\n• SystemMetaData\n• SystemFilterGroup"]
+    end
+
+    subgraph PM["Project Management Module"]
+        direction TB
+        CLI["Clients &\nContacts"]
+        PROJ["Projects\nTypes, Categories\nTemplates"]
+        TEAM["Teams &\nMembers"]
+        MS["Milestones"]
+        TASK["Tasks\nSchedules\nTime Logs"]
+        CLI --> PROJ
+        PROJ --> TEAM
+        PROJ --> MS
+        PROJ --> TASK
+    end
+
+    API --> AUTH
+    AUTH --> PM
+    PM --> ORG
+    PM --> EMP
+    PM --> GEN
+    SYS -.-> ORG
